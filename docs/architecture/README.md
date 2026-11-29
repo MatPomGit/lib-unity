@@ -1,6 +1,6 @@
 # Architektura biblioteki
 
-[ARCHITECTURE.md](../../ARCHITECTURE.md) jest krótkim przeglądem systemu. Szczegóły przechowuj wyłącznie tutaj, nie powielając kontraktów `contracts/api.json`.
+[ARCHITECTURE.md](../../ARCHITECTURE.md) jest krótkim przeglądem systemu. Szczegóły przechowuj wyłącznie tutaj, nie powielając kontraktów `config/api.json`.
 
 - [Komponenty](components.md): rzeczywiste moduły, granice i API.
 - [Przepływy](data-flow.md): wejścia, serializacja, wyjścia i uprawnienia.

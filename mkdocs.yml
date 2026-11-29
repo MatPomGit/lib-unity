@@ -1,7 +1,7 @@
 # Only explicitly approved Pages sources, never internal docs/.
 site_name: "Biblioteka"
-docs_dir: pages
-site_dir: site
+docs_dir: site
+site_dir: build/site
 theme:
   name: mkdocs
   highlightjs: false

@@ -92,8 +92,8 @@ def parse_mkdocs(text: str) -> tuple[dict[str, str], list[str], list[str]]:
                 theme[field.group(1)] = field.group(2)
                 continue
         errors.append("PAGES CONFIG: unreviewed YAML content")
-    if keys.get("docs_dir") != "pages" or keys.get("site_dir") != "site":
-        errors.append("PAGES CONFIG: isolated docs_dir/pages and site_dir/site required")
+    if keys.get("docs_dir") != "site" or keys.get("site_dir") != "build/site":
+        errors.append("PAGES CONFIG: isolated docs_dir/pages and site_dir/build/site required")
     if not keys.get("site_name") or "nav" not in keys or not navigation:
         errors.append("PAGES CONFIG: site name or navigation missing")
     if keys.get("theme") != "" or theme != {"name": "mkdocs", "highlightjs": "false"}:
@@ -112,7 +112,7 @@ def check_pages(root: Path = ROOT) -> list[str]:
     if not isinstance(data, dict) or type(data.get("schema_version")) is not int or data["schema_version"] != 1:
         return ["PAGES POLICY: unsupported schema_version"]
     if (data.get("source_dir"), data.get("output_dir"),
-            data.get("mkdocs_config")) != ("pages", "site", "mkdocs.yml"):
+            data.get("mkdocs_config")) != ("site", "build/site", "mkdocs.yml"):
         errors.append("PAGES POLICY: source, output and MkDocs paths must remain isolated")
     allowed = data.get("public_files")
     if not isinstance(allowed, list) or not allowed or any(not safe_relative(x) for x in allowed):
@@ -140,7 +140,7 @@ def check_pages(root: Path = ROOT) -> list[str]:
     if not nav or "index.md" not in nav or any(x not in allowed for x in nav):
         errors.append("PAGES CONFIG: navigation contains unapproved source")
 
-    folder = root / "pages"
+    folder = root / "site"
     if not folder.is_dir() or folder.is_symlink():
         return sorted(set(errors + ["PAGES SOURCE: missing or unsafe directory"]))
     for file in sorted(folder.rglob("*")):

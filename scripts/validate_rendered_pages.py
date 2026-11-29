@@ -139,8 +139,8 @@ class FullPageInspector(HTMLParser):
 
 
 def _strict_assets(root: Path, policy: dict, approved: list[str]) -> list[str]:
-    """Fail closed for the COMPLETE site/ output, hash-pinned theme and images."""
-    site = root / "site"
+    """Fail closed for the COMPLETE build/site/ output, hash-pinned theme and images."""
+    site = root / "build/site"
     theme = policy.get("approved_theme_assets")
     images = policy.get("approved_image_sha256")
     if (not isinstance(theme, dict) or len(theme) != 24
@@ -216,7 +216,7 @@ def check_rendered_pages(root: Path = ROOT, *, strict: bool = False) -> list[str
             return ["RENDER POLICY: missing index"]
     except (OSError, UnicodeError, ValueError, TypeError, KeyError):
         return ["RENDER POLICY: unavailable"]
-    site = root / "site"
+    site = root / "build/site"
     if not site.is_dir() or site.is_symlink():
         return ["RENDER SITE: missing or unsafe"]
 

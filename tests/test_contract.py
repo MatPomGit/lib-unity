@@ -42,19 +42,19 @@ class ContractTests(unittest.TestCase):
         self.assertIn("MISSING: README.md", check(self.repo))
 
     def test_malformed_json_fails_closed(self):
-        (self.repo / "contracts/api.json").write_text("[]")
-        self.assertIn("INVALID OBJECT: contracts/api.json", check(self.repo))
+        (self.repo / "config/api.json").write_text("[]")
+        self.assertIn("INVALID OBJECT: config/api.json", check(self.repo))
 
     def test_schema_version_bool_fails_closed(self):
-        self.rewrite_json("contracts/api.json", {"schema_version": True})
+        self.rewrite_json("config/api.json", {"schema_version": True})
         self.assertIn("SCHEMA: API contract must be version 1", check(self.repo))
 
     def test_api_package_mismatch_fails_closed(self):
-        self.rewrite_json("contracts/api.json", {"name": "different"})
+        self.rewrite_json("config/api.json", {"name": "different"})
         self.assertIn("CONTRACT: name != package_identifier", check(self.repo))
 
     def test_api_version_mismatch_fails_closed(self):
-        self.rewrite_json("contracts/api.json", {"api_version": "2.0.0"})
+        self.rewrite_json("config/api.json", {"api_version": "2.0.0"})
         self.assertIn("CONTRACT: api_version != component version", check(self.repo))
 
     def test_invalid_semver_fails_closed(self):
@@ -62,7 +62,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("VERSION: invalid SemVer", check(self.repo))
 
     def test_bad_public_entrypoints_fails_closed(self):
-        self.rewrite_json("contracts/api.json", {"public_entrypoints": ["x", "x"]})
+        self.rewrite_json("config/api.json", {"public_entrypoints": ["x", "x"]})
         self.assertIn("CONTRACT: duplicate public_entrypoints", check(self.repo))
 
     def test_state_mismatch_fails_closed(self):
