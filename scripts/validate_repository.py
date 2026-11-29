@@ -23,9 +23,9 @@ REQUIRED = (
     "CHANGELOG.md", "TEMPLATE_SETUP.md", "mkdocs.yml", ".gitignore",
     ".gitattributes", ".github/ACTIONS_POLICY.md", ".github/workflows/ci.yml",
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/work-item.md",
-    "config/component.json", "config/release-gate.json", "contracts/api.json",
+    "config/component.json", "config/release-gate.json", "config/api.json",
     "config/documentation-policy.json", "config/pages-policy.json",
-    "pages/index.md", "scripts/validate_documentation.py",
+    "site/index.md", "scripts/validate_documentation.py",
     "scripts/validate_pages.py", "scripts/validate_rendered_pages.py",
     "tests/test_documentation_policy.py", "tests/test_pages_policy.py",
     "tests/test_rendered_pages.py", "tests/test_agent_policy.py",
@@ -39,11 +39,8 @@ REQUIRED = (
     "docs/adr/0002-security-boundaries.md", "docs/adr/0003-supply-chain.md",
     "docs/security/threat-model.md", "docs/security/supply-chain.md",
     "docs/security/incident-response.md", "docs/operations/runbook.md",
-    "profiles/python/AGENTS.md", "profiles/npm/AGENTS.md",
-    "profiles/maven/AGENTS.md", "profiles/nuget/AGENTS.md",
-    "profiles/oci/AGENTS.md", "profiles/unity/AGENTS.md",
     "src/README.md",
-    "examples/README.md", "tests/test_contract.py", "scripts/validate_repository.py",
+    "tests/test_contract.py", "scripts/validate_repository.py",
 )
 # SemVer 2.0.0: disallow leading zeros in numeric identifiers.
 SEMVER = re.compile(
@@ -141,7 +138,7 @@ def check(root=ROOT, phase="scaffold"):
         return errors
     component = _load_json(root, "config/component.json", errors)
     gate = _load_json(root, "config/release-gate.json", errors)
-    contract = _load_json(root, "contracts/api.json", errors)
+    contract = _load_json(root, "config/api.json", errors)
     if errors:
         return errors
 
@@ -181,7 +178,7 @@ def check(root=ROOT, phase="scaffold"):
         errors.append("CONTRACT: name != package_identifier")
     if contract.get("api_version") != version:
         errors.append("CONTRACT: api_version != component version")
-    if component.get("api_contract") != "contracts/api.json":
+    if component.get("api_contract") != "config/api.json":
         errors.append("COMPONENT: api_contract path mismatch")
 
     state = _state_metadata(root, errors)

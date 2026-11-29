@@ -14,7 +14,7 @@
   "source_paths": [
     "src/lib_unity"
   ],
-  "api_contract": "contracts/api.json",
+  "api_contract": "config/api.json",
   "dependencies": [],
   "peer_dependencies": [],
   "consumers": [],

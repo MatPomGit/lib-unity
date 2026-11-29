@@ -21,4 +21,4 @@ Lista poleceń dostępnych w danej wersji CLI jest dynamiczna. Unity CLI obsług
 
 ## Bezpieczeństwo i status
 
-Biblioteka nie instaluje oprogramowania i nie wykonuje arbitralnych poleceń. Integracja z aktywnym Unity, OpenXR, Quest 3 i Android: **NOT_RUN**. [Kontrakt](contracts/api.json) · [Architektura](ARCHITECTURE.md) · [Licencja](LICENSE).
+Biblioteka nie instaluje oprogramowania i nie wykonuje arbitralnych poleceń. Integracja z aktywnym Unity, OpenXR, Quest 3 i Android: **NOT_RUN**. [Kontrakt](config/api.json) · [Architektura](ARCHITECTURE.md) · [Licencja](LICENSE).

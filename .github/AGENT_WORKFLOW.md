@@ -4,7 +4,7 @@ Podstawą jest [AGENTS.md](../AGENTS.md). Dokument nie nadaje uprawnień do prod
 
 ## 1. DoR i rozpoznanie
 
-Odczytaj stan `main` i SHA, Issues, PR/drafty, lease, `config/component.json`, `contracts/api.json`, `PROJECT_STATE.yaml` i wybrany profil `profiles/*/AGENTS.md`. Ustal aktualnych konsumentów, istniejące regresje, ryzyko R0–R3 i granice uprawnień. Kontynuuj rozpoczęte zadanie zamiast tworzyć duplikat.
+Odczytaj stan `main` i SHA, Issues, PR/drafty, lease, `config/component.json`, `config/api.json`, `PROJECT_STATE.yaml` i wybrany profil `docs/profiles/*/AGENTS.md`. Ustal aktualnych konsumentów, istniejące regresje, ryzyko R0–R3 i granice uprawnień. Kontynuuj rozpoczęte zadanie zamiast tworzyć duplikat.
 
 ## 2. Implementacja
 
@@ -20,7 +20,7 @@ Niezależny recenzent bada finalny diff i dowody; własna ocena nie jest niezale
 
 Merge, utworzenie artefaktu, publikacja do registry, instalacja u odbiorcy oraz strona GitHub Pages to różne etapy. `config/release-gate.json` opisuje deklaracje, nie poświadcza niezależnie wykonania testów. Przed release sprawdź licencję, artefakt i hash, supply-chain, odbiorców i upoważnienie właściciela.
 
-Publiczna witryna korzysta tylko z allowlisty `pages/`, nigdy z `docs/`, `.github/` i instrukcji agentowych. Sprawdź wygenerowany HTML, zasoby, widoczność i prawa do treści, szczególnie w prywatnym repozytorium. Nie publikuj automatycznie na merge.
+Publiczna witryna korzysta tylko z allowlisty `site/`, nigdy z `docs/`, `.github/` i instrukcji agentowych. Sprawdź wygenerowany HTML, zasoby, widoczność i prawa do treści, szczególnie w prywatnym repozytorium. Nie publikuj automatycznie na merge.
 
 ## 5. DoD, blokady i sprzątanie
 

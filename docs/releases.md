@@ -13,7 +13,7 @@ Kanoniczna wersja biblioteki to `config/component.json:version`, zgodna z SemVer
 | Poprawka zachowująca kontrakt, dokumentację i kompatybilność | `PATCH` |
 | Etap prerelease/rc | `X.Y.Z-rc.N`, z jednoznaczną informacją o niestabilności |
 
-Przy `0.x` kompatybilność może być mniej stabilna, ale **każdą** niezgodną zmianę należy jawnie opisać i przeprowadzić testy migracji konsumentów. Aktualizuj `contracts/api.json` i `CHANGELOG.md`; nie ogłaszaj stabilności niezaimplementowanych funkcji. Deprecjacja wymaga komunikatu, planu usunięcia i okresu wspierania adekwatnego do rzeczywistych odbiorców.
+Przy `0.x` kompatybilność może być mniej stabilna, ale **każdą** niezgodną zmianę należy jawnie opisać i przeprowadzić testy migracji konsumentów. Aktualizuj `config/api.json` i `CHANGELOG.md`; nie ogłaszaj stabilności niezaimplementowanych funkcji. Deprecjacja wymaga komunikatu, planu usunięcia i okresu wspierania adekwatnego do rzeczywistych odbiorców.
 
 ## 2. Macierz artefaktów i kanałów
 
@@ -31,7 +31,7 @@ Nie próbuj wydawać instalatorów APK/EXE jako biblioteki: należą do odpowied
 ## 3. Wymagania przedwydawnicze (R0–R4)
 
 1. **R0 – identyfikacja:** ustaw `component_id`, autora i właściciela, rzeczywistą licencję SPDX i tekst `LICENSE`, `distribution_kind`, `package_identifier` oraz kanał dostępu. Brak otwartej licencji nie oznacza automatycznej zgody na dystrybucję.
-2. **R1 – kontrakty:** zamroź API z `contracts/api.json`, wersję, typy, semantykę błędów, jednostki, zachowania asynchroniczne, wymagania pamięci i współbieżność. Weryfikuj breaking changes testami i zgodnością z poprzednią stabilną wersją.
+2. **R1 – kontrakty:** zamroź API z `config/api.json`, wersję, typy, semantykę błędów, jednostki, zachowania asynchroniczne, wymagania pamięci i współbieżność. Weryfikuj breaking changes testami i zgodnością z poprzednią stabilną wersją.
 3. **R2 – jakość:** na exact SHA uruchom statyczne CI, unit/contract/integration tests, testy z rzeczywistymi konsumentami i **czystą instalację z zbudowanego pakietu**. Dla rozwiązań sprzętowych rozdziel testy syntetyczne, symulacje i rzeczywiste pomiary. Sprawdź lockfile, wersje runtime, OS i architekturę. Nie wpisuj `PASS` bez dowodu.
 4. **R3 – supply chain:** wykonaj audyt licencji i zależności, sprawdź zakres pakietu, brak tokenów i metadanych prywatnych, SBOM (np. SPDX/CycloneDX), pochodzenie pakietu, sumy SHA-256 i test instalacji pobranego artefaktu. Atestację zweryfikuj niezależnie, porównując workflow, repo, exact SHA i digest. Sam wpis `approved: true` nie jest atestacją.
 5. **R4 – autoryzacja:** niezależna recenzja finalnego SHA, obowiązkowe CI rzeczywiście egzekwowane w rulesecie `main` i świadoma zgoda właściciela na wersję, kanał oraz widoczność. Brak egzekwowanego review/CI oznacza `GATE_UNENFORCED / HOLD`.

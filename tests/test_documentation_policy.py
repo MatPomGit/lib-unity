@@ -18,7 +18,7 @@ SPEC.loader.exec_module(validator)
 class DocumentationPolicyTests(unittest.TestCase):
     def fixture(self, destination: Path) -> Path:
         shutil.copytree(ROOT, destination, ignore=shutil.ignore_patterns(
-            ".git", ".venv", "__pycache__", "site", "outputs"))
+            ".git", ".venv", "__pycache__", "build", "outputs"))
         return destination
 
     def test_scaffold_budgets_pass(self):
@@ -51,8 +51,8 @@ class DocumentationPolicyTests(unittest.TestCase):
     def test_new_public_page_limit_is_enforced(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "lib")
-            (root / "pages/extra.md").write_text("x" * 6001, encoding="utf-8")
-            self.assertTrue(any("DOC LENGTH EXCEEDED: pages/extra.md" in e
+            (root / "site/extra.md").write_text("x" * 6001, encoding="utf-8")
+            self.assertTrue(any("DOC LENGTH EXCEEDED: site/extra.md" in e
                                 for e in validator.check_documentation(root)))
 
     def test_missing_required_governance_rejected(self):
