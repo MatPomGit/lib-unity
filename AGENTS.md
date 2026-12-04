@@ -49,3 +49,9 @@ Prywatne repozytorium **nie gwarantuje prywatnej witryny**. Zweryfikuj ustawieni
 
 ## Struktura KISS
 Twórz wyłącznie potrzebne katalogi. Kod w `src/`, testy w `tests/`, skrypty w `scripts/`, konfiguracja i kontrakty w `config/`, profile w `docs/profiles/`. Źródła witryny `site/`, wynik `build/site/`. Nie twórz pustych katalogów ani duplikatów instrukcji. Zachowuj tylko potrzebne profile.
+
+## Polityka przechowywania danych (v1.0.1)
+
+Zero-spend. Preferuj aktualizację istniejących plików; maks. 5 nowych śledzonych plików na PR bez osobnej zgody. Nie commituj buildów, cache, logów, zrzutów, duplikatów ani tymczasowych wyników. Zachowuj wymagane źródła i dowody naukowe; dane duże lub chronione trzymaj w zatwierdzonym magazynie lokalnym, nie usuwaj automatycznie. CI domyślnie nie przesyła artefaktów diagnostycznych ani cache; zakaz zrzutów/filmów/trace Playwright i `site-visual-checks`. Dopuszczone artefakty: jawna zgoda, potwierdzone saldo Actions Storage poniżej 75%, retencja 1 dzień, maks. 10 MiB łącznie na run przed uploadem. Przy nieznanym saldzie lub >=75% nie przesyłaj. Wymagane pakiety instalacyjne i GitHub Pages tylko jako osobno zatwierdzony wyjątek z jawnym limitem i retencją 1 dzień; nie duplikuj Release i Actions artifact. Pages 50 MiB, instalatory 100 MiB. Wyjątek tylko przez ręczny dispatch `storage-approved=true` po kontroli salda, pierwsza próba run; ponowienie wymaga nowej zgody. To deklaracja, nie pomiar. Nie uruchamiaj płatnych kontroli. Raportuj liczbę nowych plików i wyjątki w PR.
+
+Walidator repozytorium odrzuca standardowe akcje uploadu/cache w YAML; wyjątek wymaga osobnego przeglądu i jawnej aktualizacji walidatora. Skan statyczny nie zastępuje kontroli skryptów i rozliczeń.
